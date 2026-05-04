@@ -1,0 +1,402 @@
+:root {
+    --bgcl-on: #eef2f5;      /* нежный серо-голубой фон страницы */
+    --node-bg: #ffffff;       /* белый фон узлов (максимальная читаемость) */
+    --node-border: #1e466e;   /* глубокий синий для границ узлов */
+    --node-text: #0b2b3b;     /* тёмный аквамариново-синий для текста */
+    --line-color: #2c7a4d;    /* изумрудно-зелёный для линий связей */
+    --schema-color: transparent; /* прозрачный фон сетки */
+    --fromtop: 4;
+    --paddl: 2;
+    --paddr: 2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    background: var(--bgcl-on, #f0f2f5);
+    min-height: 100vh;
+    padding: 1rem 1rem;
+    display: block;
+    align-items: center;
+    overflow-x: auto;
+}
+
+.node {
+    background: var(--node-bg);
+    border: 2px solid var(--node-border);
+    border-radius: 0.5rem;
+    padding: 0.3rem 0.8rem;
+    color: var(--node-text);
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: center;
+    align-self: center;
+    height: 100%;
+/*    grid-column: calc(var(--paddl) + 3 * var(--lvl)) / span 20;
+    grid-row: calc(var(--fromtop) + 2 * var(--nmb)) / span 1;*/
+}
+
+.l {
+    grid-column: calc(var(--paddl) + 3 * var(--lvl)) / span 20;
+    grid-row: calc(var(--fromtop) + 2 * var(--nmb)) / span 1;
+}
+
+
+.d0 {
+    grid-column: 40 / span 20;
+    grid-row: 1 / 2;
+}
+
+.d1l {
+    --lvl: 0;
+    --nmb: 0;
+}
+
+.hto {
+    --lvl: 1;
+    --nmb: 1;
+/*    grid-column: calc(var(--paddl) + 3 * var(--lvl)) / span 27; */
+}
+
+.ht {
+    --lvl: 2;
+    --nmb: 2;
+}
+
+.ho {
+    --lvl: 2;
+    --nmb: 5;
+}
+
+.ooo {
+    --lvl: 3;
+    --nmb: 6;
+/*    grid-column: calc(var(--paddl) + 3 * var(--lvl)) / span 25; */
+}
+
+.ao {
+    --lvl: 3;
+    --nmb: 7;
+}
+
+.kfh {
+    --lvl: 1;
+    --nmb: 8;
+}
+
+.hp {
+    --lvl: 1;
+    --nmb: 9;
+}
+
+.pk {
+    --lvl: 1;
+    --nmb: 10;
+}
+
+.up {
+    --lvl: 1;
+    --nmb: 11;
+}
+
+.pt {
+    --lvl: 3;
+    --nmb: 3;
+}
+
+.tnv {
+    --lvl: 3;
+    --nmb: 4;
+}
+
+.d1r {
+    grid-column: 80 / span 20;
+    grid-row: 4 / 5;
+}
+
+.schema {
+    display: grid;
+    width: 100%;
+    background-color: var(--schema-color);
+    justify-content: center;
+    grid-template-columns: repeat(100, 1%);
+    grid-template-rows: auto 1rem 1rem repeat(26, auto 1rem);
+}
+
+.ln {
+    border-color: var(--line-color);
+    border-style: solid;
+}
+
+.brb {
+    border-width: 0 2px 2px 0;
+    border-radius: 0.8rem 0;
+    height: 1rem;
+    align-self: start;
+    height: 50%;
+    grid-column: calc(102 - var(--paddr) - 3 * var(--lvl)) / span 1;
+    grid-row: calc(var(--fromtop) + 2 * var(--nmb)) / span 1;
+
+}
+
+.blb {
+    border-width: 0 0 2px 2px;
+    border-radius: 0 0 0 0.8rem;
+    grid-column: calc(var(--paddl) + 3 * var(--lvl) - 1) / span 1;
+    grid-row: calc(var(--fromtop) + 2 * var(--nmb)) / span 1;
+    align-self: start;
+    height: 50%;
+}
+
+.blt {
+    border-width: 2px 2px 0;
+    border-radius: 0.5rem 0.5rem 0 0;
+    height: 100%;
+    grid-row: 3 / 4;
+    grid-column: 11 / 90;
+}
+
+.bb {
+    border-width: 0 2px 0 0;
+    height: 100%;
+    grid-row: 2 / 3;
+    grid-column: 50 / 51;
+}
+
+.brr {
+    border-width: 0 0 0 2px;
+    grid-row: calc(var(--fromtop) + 1 + 2 * var(--nmb)) / span calc(2 * var(--chldrn) - 1 );
+    grid-column: calc(var(--paddl) + 2 + 3 * var(--lvl)) / span 1;
+}
+
+.brb0 {
+    grid-row: 2 / 3;
+    grid-column: 49 / 50;
+}
+
+.bbl0 {
+    grid-row: 2 / 3;
+    grid-column: 12 / 49;
+}
+
+.blt0 {
+    grid-row: 3 / 4;
+    grid-column: 11 / 12;
+}
+
+.bbr0 {
+    grid-row: 2 / 3;
+    grid-column: 51 / 89;
+}
+
+.brrr {
+    --chldrn: 11;
+    --lvl: 0;
+    --nmb: 0;
+}
+
+.tohto {
+    --lvl: 1;
+    --nmb: 1;
+}
+
+.tokfh {
+    --lvl: 1;
+    --nmb: 8;
+}
+
+.tohp {
+    --lvl: 1;
+    --nmb: 9;
+}
+
+.topk {
+    --lvl: 1;
+    --nmb: 10;
+}
+
+.toup {
+    --lvl: 1;
+    --nmb: 11;
+}
+
+.brr2 {
+    --chldrn: 4;
+    --lvl: 1;
+    --nmb: 1;
+}
+
+.brr3 {
+    --chldrn: 2;
+    --lvl: 2;
+    --nmb: 2;
+}
+
+.brr4 {
+    --chldrn: 2;
+    --lvl: 2;
+    --nmb: 5;
+}
+
+.toht {
+    --lvl: 2;
+    --nmb: 2;
+/*    grid-column: 7 / 8;
+    grid-row: 9 / 10;
+    height: 50%;*/
+}
+
+.toho {
+    --lvl: 2;
+    --nmb: 5;
+}
+
+.topt {
+    --lvl: 3;
+    --nmb: 3;
+}
+
+.totnv {
+    --lvl: 3;
+    --nmb: 4;
+}
+
+.toooo {
+    --lvl: 3;
+    --nmb: 6;
+}
+
+.toao {
+    --lvl: 3;
+    --nmb: 7;
+}
+
+/* ----------------------рисуем справа------------------------------ */
+
+.r {
+    grid-column: calc(102 - var(--paddr) - 20 - 3 * var(--lvl)) / span 20;
+    grid-row: calc(var(--fromtop) + 2 * var(--nmb)) / span 1;
+}
+
+.pok {
+    --lvl: 1;
+    --nmb: 1;
+}
+
+.oo {
+    --lvl: 1;
+    --nmb: 2;
+}
+.od {
+    --lvl: 1;
+    --nmb: 3;
+}
+.as {
+    --lvl: 1;
+    --nmb: 4;
+}
+.tsn {
+    --lvl: 1;
+    --nmb: 5;
+/*    grid-column: calc(102 - var(--paddr) - 25 - 3 * var(--lvl)) / span 25; */
+}
+.ko {
+    --lvl: 1;
+    --nmb: 6;
+}
+.okmn {
+    --lvl: 1;
+    --nmb: 7;
+/*    grid-column: calc(102 - var(--paddr) - 25 - 3 * var(--lvl)) / span 25; */
+}
+.opf {
+    --lvl: 1;
+    --nmb: 8;
+}
+.lf {
+    --lvl: 1;
+    --nmb: 9;
+}
+.uchr {
+    --lvl: 1;
+    --nmb: 10;
+}
+.ano {
+    --lvl: 1;
+    --nmb: 11;
+}
+.ro {
+    --lvl: 1;
+    --nmb: 12;
+}
+.ppk {
+    --lvl: 1;
+    --nmb: 13;
+}
+.gcorp {
+    --lvl: 1;
+    --nmb: 14;
+}
+.adp {
+    --lvl: 1;
+    --nmb: 15;
+    --chldrn: 2;
+}
+.fap {
+    --lvl: 2;
+    --nmb: 16;
+}
+.adpsrf {
+    --lvl: 2;
+    --nmb: 17;
+}
+.ado {
+    --lvl: 1;
+    --nmb: 18;
+    --chldrn: 3;
+}
+.cad {
+    --lvl: 2;
+    --nmb: 19;
+}
+.adb {
+    --lvl: 2;
+    --nmb: 20;
+}
+.jc {
+    --lvl: 2;
+    --nmb: 21;
+}
+.np {
+    --lvl: 1;
+    --nmb: 22;
+    --chldrn: 2;
+}
+.fnp {
+    --lvl: 2;
+    --nmb: 23;
+}
+.npsrf {
+    --lvl: 2;
+    --nmb: 24;
+}
+.cb {
+    --lvl: 1;
+    --nmb: 25;
+}
+
+.bll {
+    border-width: 0 2px 0 0;
+    grid-row: calc(var(--fromtop) + 1 + 2 * var(--nmb)) / span calc(2 * var(--chldrn) - 1 );
+    grid-column: calc(102 - var(--paddr) - 3 - 3 * var(--lvl)) / span 1;
+}
+.blll {
+    --chldrn: 25;
+    --lvl: 0;
+    --nmb: 0;
+}
